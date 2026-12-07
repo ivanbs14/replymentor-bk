@@ -1,13 +1,33 @@
-# ReplyMentor Backend
+# ReplyMentor — Backend API
 
-API NestJS do MVP do ReplyMentor.
+**Generative AI, speech-to-text and REST API | NestJS · TypeScript · PostgreSQL**
+
+API NestJS do MVP do ReplyMentor, com orquestração de múltiplos provedores de LLM, transcrição e persistência de sessões.
 
 ## Contexto do Projeto
 
 Plataforma de assistência inteligente que utiliza IA generativa (LLMs), processamento de áudio e integração com APIs para analisar conversas, gerar respostas contextualizadas e apoiar interações profissionais.
 
-- README raiz: `../README.md`
-- Documentacao funcional/tecnica: `../doc-reply-mentor/README.md`
+Frontend: [ReplyMentor Web](https://github.com/ivanbs14/replymentor-fr).
+
+## Arquitetura
+
+```text
+Next.js → API REST NestJS → Auth / Interview / AI
+                              ├─ Prisma → PostgreSQL
+                              ├─ LLM → Gemini / OpenAI / Ollama
+                              └─ STT → Whisper / faster-whisper
+```
+
+## Engenharia e segurança
+
+- Módulos de autenticação, IA e gerenciamento de entrevistas.
+- JWT, validação de DTOs, controle de origem e contratos de API.
+- Seleção de provedor, lista de modelos permitidos e timeout configurável.
+- Lógica de idempotência e testes de integridade de sessão.
+- Testes Jest e end-to-end; workflow de CI com lint, cobertura, build e testes.
+
+A API é um MVP. As integrações dependem de configuração e credenciais locais.
 
 ## Stack da feature
 
@@ -107,5 +127,9 @@ npm run test -- --watchman=false
 1. Recebe trecho manual (`transcript`) ou áudio (`audioBase64`)
 2. Transcreve áudio no Whisper/faster-whisper local
 3. Detecta pergunta mais recente
-4. Gera resposta com Gemini em JSON estruturado
+4. Gera resposta estruturada usando o provedor de LLM selecionado
 5. Persiste resposta e resumo de sessão
+
+## Author
+
+[Ivan Barbosa — Full Stack Software Engineer](https://github.com/ivanbs14) · [LinkedIn](https://www.linkedin.com/in/ivanbarbosa2/)
